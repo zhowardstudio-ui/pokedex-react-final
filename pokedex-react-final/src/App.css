@@ -1,0 +1,81 @@
+button {
+  border: 0;
+  font: inherit;
+}
+
+.sort-wrap {
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.list-item {
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+
+.back-btn-wrap {
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.arrow {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.loading-message {
+  text-align: center;
+  color: var(--grayscale-medium);
+  margin: 32px auto;
+}
+
+.detail-loading {
+  color: var(--grayscale-white);
+  margin-top: 48px;
+}
+
+#not-found-message {
+  display: block !important;
+}
+
+.detail-main .header {
+  width: min(100%, 900px);
+  box-sizing: border-box;
+}
+
+.detail-card-detail-wrapper {
+  width: min(calc(100% - 32px), 620px);
+  box-sizing: border-box;
+}
+
+.featured-img {
+  width: min(calc(100% - 64px), 300px);
+}
+
+.featured-img .arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.stats-wrap .progress-bar {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.stats-wrap .progress-bar::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--pokemon-type-color) 35%, white);
+  border-radius: 4px;
+}
+
+.stats-wrap .progress-bar::-webkit-progress-value {
+  background: var(--pokemon-type-color);
+  border-radius: 4px;
+}
