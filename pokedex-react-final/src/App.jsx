@@ -113,7 +113,9 @@ function PokemonList({ onOpenPokemon }) {
       }
     }
 
-    if (filter === 'type') {
+    if (filter === 'name') {
+      filtered.sort((a, b) => a.name.localeCompare(b.name))
+    } else if (filter === 'type') {
       filtered.sort(
         (a, b) =>
           a.primaryType.localeCompare(b.primaryType) ||
