@@ -12,6 +12,7 @@ import weightIcon from './assets/weight.svg'
 import './App.css'
 
 const MAX_POKEMON = 151
+const SKELETON_CARD_COUNT = 12
 
 const TYPE_COLORS = {
   normal: '#A8A878',
@@ -112,7 +113,9 @@ function PokemonList({ onOpenPokemon }) {
       }
     }
 
-    if (filter === 'type') {
+    if (filter === 'name') {
+      filtered.sort((a, b) => a.name.localeCompare(b.name))
+    } else if (filter === 'type') {
       filtered.sort(
         (a, b) =>
           a.primaryType.localeCompare(b.primaryType) ||
@@ -201,7 +204,19 @@ function PokemonList({ onOpenPokemon }) {
       <section className="pokemon-list">
         <div className="container">
           {loading ? (
-            <p className="loading-message">Loading Pokémon...</p>
+            <div
+              className="list-wrapper skeleton-list"
+              role="status"
+              aria-label="Loading Pokémon"
+            >
+              {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
+                <div className="skeleton-card" key={index} aria-hidden="true">
+                  <span className="skeleton-number" />
+                  <span className="skeleton-image" />
+                  <span className="skeleton-name" />
+                </div>
+              ))}
+            </div>
           ) : (
             <div className="list-wrapper">
               {filteredPokemons.map((pokemon) => {
